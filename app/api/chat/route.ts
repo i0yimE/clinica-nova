@@ -82,14 +82,21 @@ export async function POST(request: NextRequest) {
 
   try {
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${apiKey}`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           contents: [...history, { role: "user", parts: [{ text: message }] }],
           systemInstruction: { parts: [{ text: buildSystemInstruction() }] },
-          generationConfig: { temperature: 0.4, maxOutputTokens: 300 },
+          generationConfig: {
+            temperature: 0.4,
+            maxOutputTokens: 500,
+            // Los modelos Gemini recientes gastan parte de maxOutputTokens en "thinking"
+            // interno antes de responder; lo desactivamos porque para un chat de FAQ
+            // corto no lo necesitamos y si no, la respuesta visible puede salir cortada.
+            thinkingConfig: { thinkingBudget: 0 },
+          },
         }),
       }
     );
