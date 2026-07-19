@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica Nova · Odontología estética y medicina facial en Palermo</title>
+<meta name="description" content="Clínica Nova combina odontología estética y medicina facial no invasiva en Palermo, Buenos Aires. Reservá tu turno online en menos de un minuto.">
+<meta name="theme-color" content="#f6f4ee">
+
+<!-- Proyecto de portfolio ficticio: "Clínica Nova" no es una clínica real.
+     Todo el contenido (profesionales, testimonios, disponibilidad) es de
+     ejemplo y el sistema de turnos es una simulación 100% frontend. -->
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap">
+
+<link rel="stylesheet" href="css/styles.css?v=20260718">
+</head>
+<body>
+
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<!-- ============================================================
+     Sprite de íconos — símbolos reutilizables vía <use>
+     ============================================================ -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <symbol id="icon-tooth" viewBox="0 0 24 24"><path d="M12 3c-2.1 0-3.2 1.1-4.3 1.1-1.4 0-2.7-1-4-.4-1.6.8-1.8 3-1.2 5 .5 1.8 1.1 2.6 1.4 4.9.3 2.1.7 5.4 2.5 5.4 1.6 0 1.5-3.4 2.2-4.9.4-.9.9-1.4 1.4-1.4s1 .5 1.4 1.4c.7 1.5.6 4.9 2.2 4.9 1.8 0 2.2-3.3 2.5-5.4.3-2.3.9-3.1 1.4-4.9.6-2 .4-4.2-1.2-5-1.3-.6-2.6.4-4 .4-.5 0-1-.2-1.6-.5-.5-.3-1-.6-1.7-.6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6L12 3Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M19 15.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2Z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-braces" viewBox="0 0 24 24"><path d="M4 9c1.5 1.2 3 1.8 8 1.8s6.5-.6 8-1.8M6 9v2.4M9.6 9.6v2.8M12 9.8v3M14.4 9.6v2.8M18 9v2.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M5 9c0-3 3-5.5 7-5.5s7 2.5 7 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="icon-root" viewBox="0 0 24 24"><path d="M8 4c0 3-1.5 3.4-1.5 6.4 0 2.6.9 3 .9 5.6 0 2 .6 4 1.6 4s1-2 1-3.6 .4-2.4 1-2.4 1 1 1 2.6.2 3.4 1 3.4 1.6-2 1.6-4c0-2.6.9-3 .9-5.6C15.5 7.4 14 7 14 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-face" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 11h.01M15 11h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9 15.2c.9.8 1.9 1.2 3 1.2s2.1-.4 3-1.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="icon-droplet" viewBox="0 0 24 24"><path d="M12 3.5c2.6 3.4 6 7.7 6 11.2a6 6 0 1 1-12 0c0-3.5 3.4-7.8 6-11.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-leaf" viewBox="0 0 24 24"><path d="M5 19c-1-6 2-13.5 14-14 .6 9-4 13-9 14-2 .4-4 .5-5 0Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 18c3-3.5 6-6.5 12-11.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+    <symbol id="icon-wave" viewBox="0 0 24 24"><path d="M2 12c1.5-3 3-4.5 4.5-4.5S9 9 10.5 12s3 4.5 4.5 4.5S17.5 15 19 12s3-4.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 9.5h17M8 3v3.5M16 3v3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="M5.5 9l6.5 6.5L18.5 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="icon-whatsapp" viewBox="0 0 24 24"><path d="M12 3.5a8.4 8.4 0 0 0-7.2 12.7L4 20.5l4.4-1.2A8.4 8.4 0 1 0 12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.7 8.6c-.3.6-.4 1.4.4 2.7 1 1.7 2.4 3 4 3.6 1.1.4 1.7.2 2.1-.1.3-.2.5-.7.5-1.1 0-.2-.1-.3-.3-.4l-1.6-.8c-.2-.1-.4 0-.5.1l-.4.5c-.1.2-.3.2-.5.1-.7-.3-1.9-1.2-2.4-2.2-.1-.2-.1-.4.1-.5l.5-.5c.1-.1.2-.3.1-.5l-.7-1.7c-.1-.2-.3-.3-.5-.3-.4 0-.7.1-.8.2Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.4 7-11.5A7 7 0 0 0 5 9.5C5 14.6 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h2.8l1.4 4-2 1.6a11 11 0 0 0 6.2 6.2l1.6-2 4 1.4v2.8c0 1-.8 1.7-1.8 1.6-7-1-12.5-6.5-13.5-13.5-.1-1 .6-1.8 1.3-1.6Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 6.5l7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M14 21v-7h2.4l.4-3H14V9c0-.9.2-1.5 1.6-1.5H17V4.8c-.3 0-1.2-.1-2.3-.1-2.3 0-3.7 1.4-3.7 3.9V11H8.5v3H11v7Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.5c0 5-3 8-7 9.5-4-1.5-7-4.5-7-9.5V6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12l2 2 4-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============================================================
+     Header
+     ============================================================ -->
+<header class="nav" data-nav>
+  <div class="container nav-inner">
+    <a class="nav-logo" href="#inicio" aria-label="Clínica Nova — inicio">
+      <span class="nav-logo-mark" aria-hidden="true">N</span>
+      <span class="nav-logo-text">Clínica <em>Nova</em></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegación principal" data-nav-links>
+      <a href="#inicio" class="nav-link">Inicio</a>
+      <a href="#tratamientos" class="nav-link">Tratamientos</a>
+      <a href="#equipo" class="nav-link">Equipo</a>
+      <a href="#antes-despues" class="nav-link">Antes / Después</a>
+      <a href="#turnos" class="nav-link">Turnos</a>
+      <a href="#contacto" class="nav-link">Contacto</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="#turnos" class="btn btn-primary btn-sm nav-cta">Reservar turno</a>
+      <button type="button" class="nav-burger" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menú">
+        <svg width="22" height="22" aria-hidden="true"><use href="#icon-menu"></use></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav" data-mobile-nav aria-hidden="true">
+    <nav aria-label="Navegación móvil">
+      <a href="#inicio" class="mobile-nav-link">Inicio</a>
+      <a href="#tratamientos" class="mobile-nav-link">Tratamientos</a>
+      <a href="#equipo" class="mobile-nav-link">Equipo</a>
+      <a href="#antes-despues" class="mobile-nav-link">Antes / Después</a>
+      <a href="#turnos" class="mobile-nav-link">Turnos</a>
+      <a href="#contacto" class="mobile-nav-link">Contacto</a>
+    </nav>
+    <a href="#turnos" class="btn btn-primary mobile-nav-cta">Reservar turno</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- ============================================================
+       Hero
+       ============================================================ -->
+  <section class="hero" id="inicio">
+    <div class="hero-mesh" aria-hidden="true"></div>
+    <div class="hero-grain" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <p class="kicker" data-reveal>Clínica boutique · Palermo, Buenos Aires</p>
+      <h1 class="hero-title" data-reveal>
+        Odontología con mirada estética.<br>
+        <em>Estética facial con criterio médico.</em>
+      </h1>
+      <p class="hero-sub" data-reveal>
+        Un mismo equipo de profesionales matriculados cuida tu sonrisa y tu piel,
+        con turnos online en segundos y sin esperas en sala de espera.
+      </p>
+      <div class="hero-cta" data-reveal>
+        <a href="#turnos" class="btn btn-primary btn-lg" data-magnetic data-magnetic-strength="0.25">Reservar turno</a>
+        <a href="#tratamientos" class="btn btn-ghost btn-lg">Ver tratamientos</a>
+      </div>
+      <dl class="hero-stats" data-reveal>
+        <div class="hero-stat">
+          <dt class="sr-only">Años de trayectoria</dt>
+          <dd><span data-count-to="12">0</span>+</dd>
+          <span class="hero-stat-label">años de trayectoria</span>
+        </div>
+        <div class="hero-stat">
+          <dt class="sr-only">Profesionales matriculados</dt>
+          <dd><span data-count-to="5">0</span></dd>
+          <span class="hero-stat-label">profesionales matriculados</span>
+        </div>
+        <div class="hero-stat">
+          <dt class="sr-only">Pacientes atendidos</dt>
+          <dd><span data-count-to="3400">0</span>+</dd>
+          <span class="hero-stat-label">pacientes atendidos</span>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Tratamientos
+       ============================================================ -->
+  <section class="section" id="tratamientos" aria-labelledby="tratamientos-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Tratamientos</p>
+        <h2 id="tratamientos-title">Dos especialidades, un mismo cuidado</h2>
+        <p class="section-lede">Elegí tu tratamiento acá o directamente desde el paso 1 del sistema de turnos.</p>
+      </div>
+
+      <div class="treat-group" data-reveal>
+        <div class="treat-group-head">
+          <h3>Odontología</h3>
+          <p>Salud y estética dental, de la prevención al diseño de sonrisa.</p>
+        </div>
+        <div class="treat-grid">
+
+          <article class="treat-card" data-tilt>
+            <span class="treat-icon"><svg width="26" height="26" aria-hidden="true"><use href="#icon-tooth"></use></svg></span>
+            <h4>Limpieza dental profesional</h4>
+            <p>Remoción de placa y sarro, pulido y revisión general con flúor.</p>
+            <div class="treat-meta">
+              <span class="treat-duration"><svg width="14" height="14" aria-hidden="true"><use href="#icon-clock"></use></svg>30 min</span>
+              <button type="button" class="treat-book" data-book-treatment="limpieza-dental">Reservar →</button>
+            </div>
+          </article>
+
+          <article class="treat-card" data-tilt>
+            <span class="treat-icon"><svg width="26" height="26" aria-hidden="true"><use href="#icon-sparkle"></use></svg></span>
+            <h4>Blanqueamiento dental LED</h4>
+            <p>Aclarado de hasta 6 tonos en una sesión con gel activado por luz LED.</p>
+            <div class="treat-meta">
+              <span class="treat-duration"><svg width="14" height="14" aria-hidden="true"><use href="#icon-clock"></use></svg>60 min</span>
+              <button type="button" class="treat-book" data-book-treatment="blanqueamiento">Reservar →</button>
+            </div>
+          </article>
+
+          <article class="treat-card" data-tilt>
+            <span class="treat-icon"><svg width="26" height="26" aria-hidden="true"><use href="#icon-tooth"></use></svg></span>
+            <h4>Carillas de porcelana</h4>
+            <p>Consulta y diseño: evaluación, moldes digitales y diseño de sonrisa personalizado.</p>
+            <div class="treat-meta">
+              <span class="treat-duration"><svg width="14" height="14" aria-hidden="true"><use href="#icon-clock"></use></svg>45 min</span>
+              <button type="button" class="treat-book" data-book-treatment="carillas-consulta">Reservar →</button>
+            </div>
+          </article>
+
+          <article class="treat-card" data-tilt>
+            <span class="treat-icon"><svg width="26" height="26" aria-hidden="true"><use href="#icon-braces"></use></svg></span>
+            <h4>Ortodoncia · consulta inicial</h4>
+            <p>Diagnóstico completo y plan con brackets estéticos o alineadores invisibles.</p>
+            <div class="treat-meta">
+              <span class="treat-duration"><svg width="14" height="14" aria-hidden="true"><use href="#icon-clock"></use></svg>45 min</span>
+              <button type="button" class="treat-book" data-book-treatment="ortodoncia-consulta">Reservar →</button>
+            </div>
+          </article>
+
+          <article class="treat-card" data-tilt>
+            <span class="treat-icon"><svg width="26" height="26" aria-hidden="true"><use href="#icon-braces"></use></svg></span>
+            <h4>Ortodoncia · control mensual</h4>
+            <p>Ajuste de brackets o cambio de alineadores, con revisión del avance.</p>
+            <div class="treat-meta">
+              <span class="treat-duration"><svg width="14" height="14" aria-hidden="true"><use href="#icon-clock"></use></svg>30 min</span>
+              <button type="button" class="treat-book" data-book-treatment="ortodoncia-control">Reservar →</button>
+            </div>
+          </article>
+
+          <article class="treat-card" data-tilt>
+            <span class="treat-icon"><svg width="26" height="26" aria-hidden="true"><use href="#icon-root"></use></svg></span>
+            <h4>Endodoncia</h4>
+            <p>Tratamiento de conducto con anestesia local y técnica rotatoria.</p>
+            <div class="treat-meta">
+              <span class="treat-duration"><svg width="14" height="14" aria-hidden="true"><use href="#icon-clock"></use></svg>90 min</span>
+              <button type="button" class="treat-book" data-book-treatment="endodoncia">Reservar →</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="treat-group" data-reveal>
+        <div class="treat-group-head">
+          <h3>Estética facial</h3>
+          <p>Tratamientos no invasivos para cuidar la piel y realzar rasgos naturales.</p>
+        </div>
+        <div class="treat-grid">
+
+          <article class="treat-card" data-tilt>
+            <span class="treat-icon"><svg width="26" height="26" aria-hidden="true"><use href="#icon-face"></use></svg></span>
+            <h4>Limpieza facial profunda</h4>
+            <p>Doble limpieza, exfoliación, extracción y máscara según tipo de piel.</p>
+            <div class="treat-meta">
+              <span class="treat-duration"><svg width="14" height="14" aria-hidden="true"><use href="#icon-clock"></use></svg>60 min</span>
+              <button type="button" class="treat-book" data-book-treatment="limpieza-facial">Reservar →</button>
+            </div>
+          </article>
+
+          <article class="treat-card" data-tilt>
+            <span class="treat-icon"><svg width="26" height="26" aria-hidden="true"><use href="#icon-droplet"></use></svg></span>
+            <h4>Ácido hialurónico</h4>
+            <p>Armonización de labios, pómulos o surcos con ácido hialurónico reabsorbible.</p>
+            <div class="treat-meta">
+              <span class="treat-duration"><svg width="14" height="14" aria-hidden="true"><use href="#icon-clock"></use></svg>45 min</span>
+              <button type="button" class="treat-book" data-book-treatment="acido-hialuronico">Reservar →</button>
+            </div>
+          </article>
+
+          <article class="treat-card" data-tilt>
+            <span class="treat-icon"><svg width="26" height="26" aria-hidden="true"><use href="#icon-droplet"></use></svg></span>
+            <h4>Toxina botulínica</h4>
+            <p>Suavizado de líneas de expresión en frente, entrecejo y patas de gallo.</p>
+            <div class="treat-meta">
+              <span class="treat-duration"><svg width="14" height="14" aria-hidden="true"><use href="#icon-clock"></use></svg>30 min</span>
+              <button type="button" class="treat-book" data-book-treatment="toxina-botulinica">Reservar →</button>
+            </div>
+          </article>
+
+          <article class="treat-card" data-tilt>
+            <span class="treat-icon"><svg width="26" height="26" aria-hidden="true"><use href="#icon-leaf"></use></svg></span>
+            <h4>Peeling facial</h4>
+            <p>Renovación celular con ácidos para mejorar textura y luminosidad.</p>
+            <div class="treat-meta">
+              <span class="treat-duration"><svg width="14" height="14" aria-hidden="true"><use href="#icon-clock"></use></svg>40 min</span>
+              <button type="button" class="treat-book" data-book-treatment="peeling-facial">Reservar →</button>
+            </div>
+          </article>
+
+          <article class="treat-card" data-tilt>
+            <span class="treat-icon"><svg width="26" height="26" aria-hidden="true"><use href="#icon-wave"></use></svg></span>
+            <h4>Radiofrecuencia facial</h4>
+            <p>Estimulación de colágeno para dar firmeza a la piel, sin cirugía.</p>
+            <div class="treat-meta">
+              <span class="treat-duration"><svg width="14" height="14" aria-hidden="true"><use href="#icon-clock"></use></svg>45 min</span>
+              <button type="button" class="treat-book" data-book-treatment="radiofrecuencia">Reservar →</button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Equipo
+       ============================================================ -->
+  <section class="section section-muted" id="equipo" aria-labelledby="equipo-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Equipo</p>
+        <h2 id="equipo-title">Profesionales matriculados</h2>
+        <p class="section-lede">Cada tratamiento está a cargo de un especialista con matrícula habilitante vigente.</p>
+      </div>
+
+      <div class="team-grid">
+
+        <article class="team-card" data-reveal data-tilt>
+          <span class="team-avatar team-avatar-1"><img src="img/team-1.jpg" alt="" loading="lazy" decoding="async"></span>
+          <h3 class="team-name">Dra. Valentina Ríos</h3>
+          <p class="team-role">Odontóloga · Estética dental y diseño de sonrisa</p>
+          <p class="team-license">MN 45.210</p>
+          <p class="team-bio">Odontóloga (UBA) especializada en estética dental. Hace más de diez años combina técnica y mirada estética para lograr resultados naturales.</p>
+        </article>
+
+        <article class="team-card" data-reveal data-tilt>
+          <span class="team-avatar team-avatar-2"><img src="img/team-2.jpg" alt="" loading="lazy" decoding="async"></span>
+          <h3 class="team-name">Dr. Tomás Aguerre</h3>
+          <p class="team-role">Odontólogo · Ortodoncia</p>
+          <p class="team-license">MN 51.087</p>
+          <p class="team-bio">Odontólogo (UBA) especializado en ortodoncia con alineadores invisibles y brackets estéticos. Acompaña cada tratamiento con controles mensuales cercanos.</p>
+        </article>
+
+        <article class="team-card" data-reveal data-tilt>
+          <span class="team-avatar team-avatar-3"><img src="img/team-3.jpg" alt="" loading="lazy" decoding="async"></span>
+          <h3 class="team-name">Dra. Camila Sosa</h3>
+          <p class="team-role">Médica esteticista · Medicina estética facial</p>
+          <p class="team-license">MN 62.934</p>
+          <p class="team-bio">Médica (UBA) especialista en medicina estética facial. Prioriza resultados sutiles, con técnicas mínimamente invasivas y materiales certificados.</p>
+        </article>
+
+        <article class="team-card" data-reveal data-tilt>
+          <span class="team-avatar team-avatar-4"><img src="img/team-4.jpg" alt="" loading="lazy" decoding="async"></span>
+          <h3 class="team-name">Dra. Lucía Fernández</h3>
+          <p class="team-role">Odontóloga · Odontología general y endodoncia</p>
+          <p class="team-license">MN 48.762</p>
+          <p class="team-bio">Odontóloga general (Universidad de Morón) con formación en endodoncia. Le interesa especialmente la atención de pacientes con miedo al dentista.</p>
+        </article>
+
+        <article class="team-card" data-reveal data-tilt>
+          <span class="team-avatar team-avatar-5"><img src="img/team-5.jpg" alt="" loading="lazy" decoding="async"></span>
+          <h3 class="team-name">Dr. Nicolás Beltrán</h3>
+          <p class="team-role">Médico dermatólogo · Rejuvenecimiento facial</p>
+          <p class="team-license">MN 55.401</p>
+          <p class="team-bio">Médico dermatólogo (UBA) enfocado en rejuvenecimiento facial no invasivo. Combina peelings, bioestimuladores y radiofrecuencia según cada tipo de piel.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Antes / Después
+       ============================================================ -->
+  <section class="section" id="antes-despues" aria-labelledby="ba-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Antes / Después</p>
+        <h2 id="ba-title">Resultados reales, con consentimiento</h2>
+        <p class="section-lede">
+          Deslizá cada imagen para comparar. <strong>Nota:</strong> estas comparaciones son ilustrativas
+          (proyecto de portfolio) — en un caso real, las fotos se publican únicamente con consentimiento
+          informado y firmado del paciente.
+        </p>
+      </div>
+
+      <div class="ba-grid">
+
+        <figure class="ba-card" data-reveal>
+          <div class="ba-slider" data-ba tabindex="0" role="slider" aria-label="Comparar antes y después de blanqueamiento dental" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <div class="ba-panel ba-before ba-tone-1">
+              <span class="ba-tag">Antes</span>
+            </div>
+            <div class="ba-panel ba-after ba-tone-1-after">
+              <span class="ba-tag">Después</span>
+            </div>
+            <div class="ba-handle" aria-hidden="true">
+              <svg width="16" height="16"><use href="#icon-chevron-left"></use></svg>
+              <svg width="16" height="16"><use href="#icon-chevron-right"></use></svg>
+            </div>
+            <input type="range" min="0" max="100" value="50" class="ba-range" aria-hidden="true" tabindex="-1">
+          </div>
+          <figcaption>
+            <strong>Blanqueamiento dental</strong>
+            <span>Dra. Valentina Ríos · 2 sesiones, resultado a las 2 semanas</span>
+          </figcaption>
+        </figure>
+
+        <figure class="ba-card" data-reveal>
+          <div class="ba-slider" data-ba tabindex="0" role="slider" aria-label="Comparar antes y después de ácido hialurónico en labios" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <div class="ba-panel ba-before ba-tone-2">
+              <span class="ba-tag">Antes</span>
+            </div>
+            <div class="ba-panel ba-after ba-tone-2-after">
+              <span class="ba-tag">Después</span>
+            </div>
+            <div class="ba-handle" aria-hidden="true">
+              <svg width="16" height="16"><use href="#icon-chevron-left"></use></svg>
+              <svg width="16" height="16"><use href="#icon-chevron-right"></use></svg>
+            </div>
+            <input type="range" min="0" max="100" value="50" class="ba-range" aria-hidden="true" tabindex="-1">
+          </div>
+          <figcaption>
+            <strong>Ácido hialurónico en labios</strong>
+            <span>Dra. Camila Sosa · 1 sesión, resultado inmediato</span>
+          </figcaption>
+        </figure>
+
+        <figure class="ba-card" data-reveal>
+          <div class="ba-slider" data-ba tabindex="0" role="slider" aria-label="Comparar antes y después de ortodoncia con alineadores" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <div class="ba-panel ba-before ba-tone-3">
+              <span class="ba-tag">Antes</span>
+            </div>
+            <div class="ba-panel ba-after ba-tone-3-after">
+              <span class="ba-tag">Después</span>
+            </div>
+            <div class="ba-handle" aria-hidden="true">
+              <svg width="16" height="16"><use href="#icon-chevron-left"></use></svg>
+              <svg width="16" height="16"><use href="#icon-chevron-right"></use></svg>
+            </div>
+            <input type="range" min="0" max="100" value="50" class="ba-range" aria-hidden="true" tabindex="-1">
+          </div>
+          <figcaption>
+            <strong>Ortodoncia con alineadores</strong>
+            <span>Dr. Tomás Aguerre · 14 meses de tratamiento</span>
+          </figcaption>
+        </figure>
+
+        <figure class="ba-card" data-reveal>
+          <div class="ba-slider" data-ba tabindex="0" role="slider" aria-label="Comparar antes y después de armonización facial" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+            <div class="ba-panel ba-before ba-tone-4">
+              <span class="ba-tag">Antes</span>
+            </div>
+            <div class="ba-panel ba-after ba-tone-4-after">
+              <span class="ba-tag">Después</span>
+            </div>
+            <div class="ba-handle" aria-hidden="true">
+              <svg width="16" height="16"><use href="#icon-chevron-left"></use></svg>
+              <svg width="16" height="16"><use href="#icon-chevron-right"></use></svg>
+            </div>
+            <input type="range" min="0" max="100" value="50" class="ba-range" aria-hidden="true" tabindex="-1">
+          </div>
+          <figcaption>
+            <strong>Armonización facial</strong>
+            <span>Dr. Nicolás Beltrán · 3 sesiones, resultado a los 30 días</span>
+          </figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Testimonios
+       ============================================================ -->
+  <section class="section section-muted" aria-labelledby="testi-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Testimonios</p>
+        <h2 id="testi-title">Lo que cuentan nuestros pacientes</h2>
+      </div>
+
+      <div class="testi-grid">
+
+        <blockquote class="testi-card" data-reveal>
+          <p>“Fui por una limpieza y terminé haciendo el blanqueamiento. El resultado se nota pero queda súper natural, nadie me preguntó si me hice algo.”</p>
+          <footer>
+            <span class="testi-avatar" aria-hidden="true">JM</span>
+            <span>
+              <cite>Julieta M.</cite>
+              <span class="testi-meta">34 años · Blanqueamiento dental</span>
+            </span>
+          </footer>
+        </blockquote>
+
+        <blockquote class="testi-card" data-reveal>
+          <p>“Empecé el tratamiento hace cuatro meses y ya veo el cambio. El Dr. Aguerre te explica cada paso y los controles son rápidos.”</p>
+          <footer>
+            <span class="testi-avatar" aria-hidden="true">FL</span>
+            <span>
+              <cite>Franco L.</cite>
+              <span class="testi-meta">27 años · Ortodoncia con alineadores</span>
+            </span>
+          </footer>
+        </blockquote>
+
+        <blockquote class="testi-card" data-reveal>
+          <p>“Me lo hice por primera vez y tenía mil dudas. La Dra. Sosa me explicó cada paso antes de empezar y el resultado quedó muy natural.”</p>
+          <footer>
+            <span class="testi-avatar" aria-hidden="true">RP</span>
+            <span>
+              <cite>Rocío P.</cite>
+              <span class="testi-meta">41 años · Ácido hialurónico</span>
+            </span>
+          </footer>
+        </blockquote>
+
+        <blockquote class="testi-card" data-reveal>
+          <p>“Reservé el turno desde el celular en dos minutos, sin llamar a nadie ni esperar a que me atiendan. Un golazo para alguien que no tiene tiempo.”</p>
+          <footer>
+            <span class="testi-avatar" aria-hidden="true">MD</span>
+            <span>
+              <cite>Martín D.</cite>
+              <span class="testi-meta">38 años · Turno online</span>
+            </span>
+          </footer>
+        </blockquote>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FAQ
+       ============================================================ -->
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container container-narrow">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Preguntas frecuentes</p>
+        <h2 id="faq-title">Antes de reservar tu turno</h2>
+      </div>
+
+      <div class="faq-list" data-reveal>
+        <details class="faq-item">
+          <summary>¿Los tratamientos tienen cobertura de obra social o prepaga?
+            <svg width="18" height="18" aria-hidden="true" class="faq-caret"><use href="#icon-chevron-down"></use></svg>
+          </summary>
+          <p>Clínica Nova atiende de forma particular, sin convenios directos con obras sociales o prepagas. Sí emitimos factura y el resumen del tratamiento realizado para que puedas presentarlo y gestionar el reintegro según tu cobertura.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Qué incluye la primera consulta?
+            <svg width="18" height="18" aria-hidden="true" class="faq-caret"><use href="#icon-chevron-down"></use></svg>
+          </summary>
+          <p>Una evaluación clínica completa, radiografía si hace falta (odontología) o análisis de piel (estética facial), y un plan de tratamiento personalizado con presupuesto, sin cargo adicional.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Qué tengo que traer a mi turno?
+            <svg width="18" height="18" aria-hidden="true" class="faq-caret"><use href="#icon-chevron-down"></use></svg>
+          </summary>
+          <p>DNI, estudios previos si los tenés (radiografías, análisis), y el listado de medicación que estés tomando. Para tratamientos estéticos faciales, te recomendamos llegar sin maquillaje.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cuál es la política de cancelación?
+            <svg width="18" height="18" aria-hidden="true" class="faq-caret"><use href="#icon-chevron-down"></use></svg>
+          </summary>
+          <p>Podés reprogramar o cancelar tu turno hasta 24 horas antes sin cargo, desde el mismo link de confirmación que te enviamos. Cancelaciones con menos aviso o ausencias sin avisar generan un cargo administrativo equivalente al 50% del valor de la consulta.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Los tratamientos estéticos duelen?
+            <svg width="18" height="18" aria-hidden="true" class="faq-caret"><use href="#icon-chevron-down"></use></svg>
+          </summary>
+          <p>La mayoría son mínimamente invasivos y se realizan con anestesia tópica cuando es necesario. Es normal sentir una molestia leve durante la aplicación, que se resuelve en minutos.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cada cuánto conviene hacerse una limpieza dental?
+            <svg width="18" height="18" aria-hidden="true" class="faq-caret"><use href="#icon-chevron-down"></use></svg>
+          </summary>
+          <p>En general recomendamos una limpieza cada 6 meses, aunque en pacientes con ortodoncia o mayor propensión al sarro puede convenir cada 3 o 4 meses. Te lo indicamos en la primera consulta.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Atienden a pacientes menores de edad?
+            <svg width="18" height="18" aria-hidden="true" class="faq-caret"><use href="#icon-chevron-down"></use></svg>
+          </summary>
+          <p>Atendemos desde los 12 años en adelante. Para tratamientos odontológicos, los menores deben venir acompañados por un adulto responsable.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Turnos — wizard de 5 pasos
+       ============================================================ -->
+  <section class="section section-wizard" id="turnos" aria-labelledby="turnos-title">
+    <div class="container container-narrow">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Turnos online</p>
+        <h2 id="turnos-title">Reservá tu turno en cinco pasos</h2>
+        <p class="section-lede">Elegí tratamiento, profesional y horario. Sin llamadas, sin esperas.</p>
+      </div>
+
+      <div class="wizard" data-wizard aria-live="polite">
+
+        <!-- Progreso -->
+        <div class="wizard-progress">
+          <p class="wizard-progress-label">Paso <span data-wizard-step-current>1</span> de 5 — <span data-wizard-step-name>Elegí tu tratamiento</span></p>
+          <div class="wizard-progress-track">
+            <span class="wizard-progress-fill" data-wizard-progress-fill></span>
+          </div>
+          <ol class="wizard-progress-dots" data-wizard-dots>
+            <li class="is-active" data-dot="1"><span>1</span></li>
+            <li data-dot="2"><span>2</span></li>
+            <li data-dot="3"><span>3</span></li>
+            <li data-dot="4"><span>4</span></li>
+            <li data-dot="5"><span>5</span></li>
+          </ol>
+        </div>
+
+        <!-- Paso 1: Tratamiento -->
+        <div class="wizard-step is-active" data-step="1">
+          <div class="wizard-tabs" data-wizard-cat-tabs>
+            <button type="button" class="wizard-tab is-active" data-cat="todos">Todos</button>
+            <button type="button" class="wizard-tab" data-cat="odontologia">Odontología</button>
+            <button type="button" class="wizard-tab" data-cat="estetica">Estética facial</button>
+          </div>
+          <div class="wizard-treat-grid" data-wizard-treatments></div>
+        </div>
+
+        <!-- Paso 2: Profesional -->
+        <div class="wizard-step" data-step="2">
+          <p class="wizard-step-help">Podés elegir un profesional específico o dejar que te asignemos el primero disponible.</p>
+          <div class="wizard-pro-grid" data-wizard-professionals></div>
+        </div>
+
+        <!-- Paso 3: Calendario y horario -->
+        <div class="wizard-step" data-step="3">
+          <div class="wizard-cal">
+            <div class="wizard-cal-head">
+              <button type="button" class="wizard-cal-nav" data-wizard-cal-prev aria-label="Mes anterior">
+                <svg width="18" height="18" aria-hidden="true"><use href="#icon-chevron-left"></use></svg>
+              </button>
+              <p class="wizard-cal-label" data-wizard-cal-label>Mes</p>
+              <button type="button" class="wizard-cal-nav" data-wizard-cal-next aria-label="Mes siguiente">
+                <svg width="18" height="18" aria-hidden="true"><use href="#icon-chevron-right"></use></svg>
+              </button>
+            </div>
+            <div class="wizard-cal-weekdays">
+              <span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span>
+            </div>
+            <div class="wizard-cal-grid" data-wizard-cal-grid></div>
+          </div>
+
+          <div class="wizard-slots" data-wizard-slots-wrap hidden>
+            <p class="wizard-slots-label" data-wizard-slots-label>Horarios disponibles</p>
+            <div class="wizard-slots-grid" data-wizard-slots></div>
+          </div>
+        </div>
+
+        <!-- Paso 4: Confirmación + datos -->
+        <div class="wizard-step" data-step="4">
+          <div class="wizard-summary" data-wizard-summary></div>
+
+          <form class="wizard-form" data-wizard-form novalidate>
+            <div class="field">
+              <input type="text" id="pf-nombre" name="nombre" placeholder=" " required autocomplete="name">
+              <label for="pf-nombre">Nombre y apellido *</label>
+            </div>
+            <div class="field">
+              <input type="tel" id="pf-telefono" name="telefono" placeholder=" " required autocomplete="tel" inputmode="tel">
+              <label for="pf-telefono">Teléfono *</label>
+            </div>
+            <div class="field">
+              <input type="email" id="pf-email" name="email" placeholder=" " required autocomplete="email">
+              <label for="pf-email">Email *</label>
+            </div>
+            <div class="field">
+              <input type="text" id="pf-obra-social" name="obraSocial" placeholder=" " autocomplete="off">
+              <label for="pf-obra-social">Obra social (opcional)</label>
+            </div>
+          </form>
+        </div>
+
+        <!-- Paso 5: Éxito -->
+        <div class="wizard-step wizard-step-success" data-step="5">
+          <div class="wizard-success" data-wizard-success>
+            <span class="wizard-success-icon" aria-hidden="true">
+              <svg width="30" height="30"><use href="#icon-check"></use></svg>
+            </span>
+            <h3>¡Turno confirmado!</h3>
+            <p>Te enviamos la confirmación a tu email. Guardá los datos de tu turno:</p>
+            <div class="wizard-success-card" data-wizard-success-card></div>
+            <div class="wizard-success-actions">
+              <a href="#" class="btn btn-ghost" data-wizard-ics>
+                <svg width="16" height="16" aria-hidden="true"><use href="#icon-calendar"></use></svg>
+                Agregar a Google&nbsp;Calendar
+              </a>
+              <a href="#" class="btn btn-whatsapp" data-wizard-whatsapp target="_blank" rel="noopener">
+                <svg width="16" height="16" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+                Enviar por WhatsApp
+              </a>
+            </div>
+            <button type="button" class="wizard-reset" data-wizard-reset>Reservar otro turno</button>
+          </div>
+        </div>
+
+        <!-- Navegación -->
+        <div class="wizard-nav" data-wizard-nav>
+          <button type="button" class="btn btn-ghost" data-wizard-back hidden>
+            <svg width="16" height="16" aria-hidden="true"><use href="#icon-chevron-left"></use></svg>
+            Atrás
+          </button>
+          <button type="button" class="btn btn-primary" data-wizard-next disabled>Continuar</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     Footer
+     ============================================================ -->
+<footer class="footer" id="contacto">
+  <div class="container footer-grid">
+
+    <div class="footer-col footer-brand">
+      <a class="nav-logo" href="#inicio" aria-label="Clínica Nova — inicio">
+        <span class="nav-logo-mark" aria-hidden="true">N</span>
+        <span class="nav-logo-text">Clínica <em>Nova</em></span>
+      </a>
+      <p>Odontología estética y medicina facial no invasiva, en un mismo lugar.</p>
+      <div class="footer-social">
+        <a href="https://instagram.com/clinicanova.ar" target="_blank" rel="noopener" aria-label="Instagram de Clínica Nova">
+          <svg width="18" height="18" aria-hidden="true"><use href="#icon-instagram"></use></svg>
+        </a>
+        <a href="https://facebook.com/clinicanova.ar" target="_blank" rel="noopener" aria-label="Facebook de Clínica Nova">
+          <svg width="18" height="18" aria-hidden="true"><use href="#icon-facebook"></use></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h3>Contacto</h3>
+      <ul class="footer-contact">
+        <li>
+          <svg width="16" height="16" aria-hidden="true"><use href="#icon-pin"></use></svg>
+          <span>Av. Santa Fe 3450, piso 2º<br>Palermo, CABA</span>
+        </li>
+        <li>
+          <svg width="16" height="16" aria-hidden="true"><use href="#icon-phone"></use></svg>
+          <a href="tel:+541148215566">+54 11 4821-5566</a>
+        </li>
+        <li>
+          <svg width="16" height="16" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+          <a href="https://wa.me/5491138245566" target="_blank" rel="noopener">+54 9 11 3824-5566</a>
+        </li>
+        <li>
+          <svg width="16" height="16" aria-hidden="true"><use href="#icon-mail"></use></svg>
+          <a href="mailto:turnos@clinicanova.com.ar">turnos@clinicanova.com.ar</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>Horarios</h3>
+      <ul class="footer-hours">
+        <li><span>Lunes a viernes</span><span>9 a 13 y 14 a 19:30</span></li>
+        <li><span>Sábados</span><span>9 a 13</span></li>
+        <li><span>Domingos</span><span>Cerrado</span></li>
+      </ul>
+      <a href="#turnos" class="btn btn-primary btn-sm footer-cta">Reservar turno</a>
+    </div>
+
+    <div class="footer-col footer-map">
+      <h3>Cómo llegar</h3>
+      <div class="footer-map-embed">
+        <iframe
+          src="https://www.google.com/maps?q=Av.+Santa+Fe+3450,+Palermo,+CABA,+Argentina&output=embed"
+          title="Mapa de ubicación de Clínica Nova en Av. Santa Fe 3450, Palermo"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© <span data-current-year>2026</span> Clínica Nova. Sitio de portfolio — proyecto ficticio, no representa una clínica real.
+      Fotos del equipo bajo licencia Creative Commons — <a href="creditos.html">créditos fotográficos →</a></p>
+  </div>
+</footer>
+
+<!-- Botón flotante de WhatsApp / turno (mobile) -->
+<a href="#turnos" class="fab-cta" data-fab-cta aria-label="Reservar turno">
+  <svg width="22" height="22" aria-hidden="true"><use href="#icon-calendar"></use></svg>
+</a>
+
+<script defer src="js/vendor/gsap.min.js"></script>
+<script defer src="js/vendor/ScrollTrigger.min.js"></script>
+<script defer src="js/data.js"></script>
+<script defer src="js/main.js?v=20260718"></script>
+</body>
+</html>

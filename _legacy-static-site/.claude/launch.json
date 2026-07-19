@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "clinica-nova",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tools/dev-server.mjs"],
+      "port": 8765,
+      "autoPort": true
+    }
+  ]
+}

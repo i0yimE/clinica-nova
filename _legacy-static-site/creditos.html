@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créditos fotográficos · Clínica Nova</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css?v=20260718">
+<style>
+  .credits-main { padding-top: calc(var(--nav-h) + 3rem); padding-bottom: 5rem; max-width: 640px; margin-inline: auto; }
+  .credits-back { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; font-size: .9rem; color: var(--sage-deep); margin-bottom: 1.5rem; }
+  .credits-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .credits-list li { background: var(--paper); border: 1px solid var(--line-soft); border-radius: var(--radius-md); padding: 1rem 1.2rem; font-size: .9rem; }
+  .credits-list strong { display: block; margin-bottom: .3rem; }
+  .credits-list a { color: var(--sage-deep); text-decoration: underline; text-underline-offset: 2px; }
+  .credits-loading { color: var(--ink-mute); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main class="container credits-main">
+  <a class="credits-back" href="index.html">← Volver al sitio</a>
+  <p class="kicker">Transparencia</p>
+  <h1>Créditos fotográficos</h1>
+  <p class="section-lede">
+    Las fotos del equipo son imágenes de stock bajo licencias Creative Commons, usadas para ilustrar
+    este proyecto de portfolio. No corresponden a personas reales vinculadas a "Clínica Nova".
+  </p>
+  <ul class="credits-list" data-credits>
+    <li class="credits-loading">Cargando créditos…</li>
+  </ul>
+</main>
+<script defer src="js/credits-render.js"></script>
+</body>
+</html>

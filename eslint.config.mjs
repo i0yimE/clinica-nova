@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Archivo del sitio estático anterior (Hostinger) — no forma parte de esta app.
+    "_legacy-static-site/**",
   ]),
 ]);
 
